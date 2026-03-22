@@ -1,0 +1,433 @@
+{
+  "project": "Finder+",
+  "description": "A macOS Electron app that overlays Finder with a smarter file browser and Claude-powered natural language file search",
+  "features": [
+    {
+      "id": "F001",
+      "category": "setup",
+      "description": "Electron app launches and shows a window on macOS",
+      "steps": [
+        "Run `npm start` or `npm run dev`",
+        "Verify a native macOS window appears",
+        "Verify the window has a title bar with traffic light buttons",
+        "Verify the app does not crash on startup"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F002",
+      "category": "setup",
+      "description": "App is registered as a global hotkey overlay (Cmd+Shift+Space) that toggles show/hide",
+      "steps": [
+        "Launch the app",
+        "Press Cmd+Shift+Space",
+        "Verify the overlay window appears",
+        "Press Cmd+Shift+Space again",
+        "Verify the overlay window hides"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F003",
+      "category": "setup",
+      "description": "App lives in the macOS menu bar with an icon",
+      "steps": [
+        "Launch the app",
+        "Verify a menu bar icon appears",
+        "Click the menu bar icon",
+        "Verify a dropdown with 'Open Finder+', 'Preferences', and 'Quit' appears"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F004",
+      "category": "file-indexing",
+      "description": "App indexes files from ~/Downloads, ~/Desktop, and ~/Documents on first launch",
+      "steps": [
+        "Launch app for the first time",
+        "Wait for indexing to complete",
+        "Verify files from Downloads, Desktop, and Documents appear in the file list",
+        "Verify file names, sizes, paths, and modification dates are shown"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F005",
+      "category": "file-indexing",
+      "description": "File index updates automatically when files are added or removed from watched directories",
+      "steps": [
+        "Launch app",
+        "Create a new test file in ~/Downloads",
+        "Verify the new file appears in Finder+ within 2 seconds",
+        "Delete the test file",
+        "Verify the file disappears from Finder+"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F006",
+      "category": "file-indexing",
+      "description": "File index persists between app restarts",
+      "steps": [
+        "Launch app and wait for indexing",
+        "Quit app",
+        "Relaunch app",
+        "Verify files appear immediately without re-indexing"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F007",
+      "category": "ui",
+      "description": "Main file list shows file icon, name, size, location, and last modified date",
+      "steps": [
+        "Open Finder+",
+        "Verify each file row has a colored icon representing file type",
+        "Verify file name is visible",
+        "Verify file size is shown (e.g. '2.4 MB')",
+        "Verify file path/location is shown",
+        "Verify last modified date is shown"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F008",
+      "category": "ui",
+      "description": "File type icons are color-coded (PDF=red, images=orange, docs=blue, sheets=green, etc.)",
+      "steps": [
+        "Open Finder+ with a mix of file types",
+        "Verify PDF files have a red-tinted icon",
+        "Verify image files have an orange-tinted icon",
+        "Verify Word docs have a blue-tinted icon",
+        "Verify spreadsheets have a green-tinted icon",
+        "Verify zip files have a gray-tinted icon"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F009",
+      "category": "ui",
+      "description": "Tabs exist for All Files, Recent, Pinned, and Downloads",
+      "steps": [
+        "Open Finder+",
+        "Verify four tabs are visible: All Files, Recent, Pinned, Downloads",
+        "Click 'Recent' tab",
+        "Verify only files modified in the last 7 days are shown",
+        "Click 'Downloads' tab",
+        "Verify only files from ~/Downloads are shown"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F010",
+      "category": "ui",
+      "description": "List view and grid view toggle works",
+      "steps": [
+        "Open Finder+",
+        "Click the grid view icon",
+        "Verify files are displayed as a grid with larger icons",
+        "Click the list view icon",
+        "Verify files return to a list layout"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F011",
+      "category": "ui",
+      "description": "File detail panel opens when a file is clicked",
+      "steps": [
+        "Click on any file in the list",
+        "Verify a right-side panel opens",
+        "Verify the panel shows file name, size, full path, and modified date",
+        "Verify the panel shows file tags if any exist",
+        "Click the same file again",
+        "Verify the panel closes"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F012",
+      "category": "ui",
+      "description": "Quick actions in detail panel: Open in Finder, Copy Path, Reveal in Finder",
+      "steps": [
+        "Click on any file",
+        "In the detail panel, click 'Open in Finder'",
+        "Verify Finder opens and navigates to the file's folder",
+        "Click 'Copy Path'",
+        "Verify the file's full path is in the clipboard",
+        "Click 'Reveal in Finder'",
+        "Verify Finder highlights the file"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F013",
+      "category": "ui",
+      "description": "Pin/unpin files with a pin button on each file row",
+      "steps": [
+        "Hover over a file row",
+        "Verify a pin icon appears",
+        "Click the pin icon",
+        "Verify the icon changes to indicate it is pinned",
+        "Click the 'Pinned' tab",
+        "Verify the pinned file appears there",
+        "Click the pin icon again to unpin",
+        "Verify the file is removed from the Pinned tab"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F014",
+      "category": "ui",
+      "description": "Pins persist between app restarts",
+      "steps": [
+        "Pin a file",
+        "Quit and relaunch the app",
+        "Click the Pinned tab",
+        "Verify the file is still pinned"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F015",
+      "category": "search",
+      "description": "Quick filter search bar filters the file list in real time by filename",
+      "steps": [
+        "Open Finder+",
+        "Type a partial filename into the filter input",
+        "Verify the file list updates immediately to show only matching files",
+        "Clear the input",
+        "Verify all files return"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F016",
+      "category": "search",
+      "description": "Quick filter also matches file tags",
+      "steps": [
+        "Type 'work' in the filter input",
+        "Verify files tagged with 'work' appear even if 'work' is not in the filename"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F017",
+      "category": "ai-search",
+      "description": "AI search bar accepts natural language input and returns relevant files",
+      "steps": [
+        "Type 'find my tax documents' in the AI search bar",
+        "Click Search or press Enter",
+        "Verify a loading indicator appears",
+        "Verify results appear within 5 seconds",
+        "Verify results include files related to taxes or finance"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F018",
+      "category": "ai-search",
+      "description": "AI search returns a human-readable explanation of why files were matched",
+      "steps": [
+        "Run an AI search query",
+        "Verify a short message appears below the search bar explaining the results",
+        "Example: 'Found 3 files matching your tax documents query'"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F019",
+      "category": "ai-search",
+      "description": "AI search understands time-based queries like 'files from last week'",
+      "steps": [
+        "Type 'files from last week' in the AI search bar",
+        "Run the search",
+        "Verify only files modified in the last 7 days are returned"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F020",
+      "category": "ai-search",
+      "description": "AI search understands size-based queries like 'large files'",
+      "steps": [
+        "Type 'large files' in the AI search bar",
+        "Run the search",
+        "Verify files over 50 MB are returned"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F021",
+      "category": "ai-search",
+      "description": "AI search understands type-based queries like 'show me my PDFs'",
+      "steps": [
+        "Type 'show me my PDFs' in the AI search bar",
+        "Run the search",
+        "Verify only PDF files are returned"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F022",
+      "category": "ai-search",
+      "description": "AI search can be cleared to return to full file list",
+      "steps": [
+        "Run an AI search query",
+        "Click the 'Clear' button next to the AI result message",
+        "Verify all files return and the AI message disappears"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F023",
+      "category": "ai-search",
+      "description": "AI Summarize action in detail panel sends file metadata to Claude and returns a one-line summary",
+      "steps": [
+        "Click on a file to open the detail panel",
+        "Click 'AI Summarize'",
+        "Verify a loading state appears",
+        "Verify a short AI-generated summary of the file type and context appears"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F024",
+      "category": "tags",
+      "description": "Files can be manually tagged from the detail panel",
+      "steps": [
+        "Click on a file",
+        "In the detail panel, click 'Add Tag'",
+        "Type a tag name and press Enter",
+        "Verify the tag appears on the file row"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F025",
+      "category": "tags",
+      "description": "Tags persist between app restarts",
+      "steps": [
+        "Add a tag to a file",
+        "Quit and relaunch the app",
+        "Click the file",
+        "Verify the tag is still present"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F026",
+      "category": "tags",
+      "description": "Tags can be removed from the detail panel",
+      "steps": [
+        "Click on a tagged file",
+        "Click the × button on a tag",
+        "Verify the tag is removed from the file row and detail panel"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F027",
+      "category": "preferences",
+      "description": "Preferences window lets user add or remove watched folders",
+      "steps": [
+        "Open Preferences from the menu bar",
+        "Verify current watched folders are listed (Downloads, Desktop, Documents)",
+        "Click 'Add Folder' and select a new folder",
+        "Verify the new folder is added to the watched list",
+        "Verify files from that folder appear in Finder+"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F028",
+      "category": "preferences",
+      "description": "Preferences window lets user enter their Anthropic API key",
+      "steps": [
+        "Open Preferences",
+        "Verify an API key input field exists",
+        "Enter a valid Anthropic API key",
+        "Click Save",
+        "Verify AI search now works"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F029",
+      "category": "preferences",
+      "description": "API key is stored securely in macOS Keychain, not plaintext",
+      "steps": [
+        "Enter and save an API key in Preferences",
+        "Verify the key is NOT stored in plain text in any config file",
+        "Verify the key is accessible from the macOS Keychain"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F030",
+      "category": "ui",
+      "description": "App shows a graceful empty state when no files are indexed yet",
+      "steps": [
+        "On first launch before indexing completes, verify a friendly loading/empty state is shown",
+        "Verify the message explains what the app is doing"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F031",
+      "category": "ui",
+      "description": "App shows a graceful empty state when a search returns no results",
+      "steps": [
+        "Type a nonsense query in the filter bar",
+        "Verify a friendly 'No files found' message is shown",
+        "Verify the message does not show a blank list"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F032",
+      "category": "ui",
+      "description": "Status bar at the bottom shows total file count and AI filter state",
+      "steps": [
+        "Open Finder+",
+        "Verify the status bar shows e.g. '247 files'",
+        "Run an AI search",
+        "Verify the status bar updates to show e.g. '✦ AI filtered · 12 results'"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F033",
+      "category": "ui",
+      "description": "Keyboard shortcut Cmd+F focuses the filter input",
+      "steps": [
+        "Open Finder+",
+        "Press Cmd+F",
+        "Verify the filter input is focused and ready to type"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F034",
+      "category": "ui",
+      "description": "Escape key closes the overlay window",
+      "steps": [
+        "Open Finder+",
+        "Press Escape",
+        "Verify the overlay window hides"
+      ],
+      "passes": false
+    },
+    {
+      "id": "F035",
+      "category": "ui",
+      "description": "App window is vibrancy/frosted-glass styled on macOS",
+      "steps": [
+        "Open Finder+",
+        "Verify the window background has a macOS vibrancy/blur effect",
+        "Verify the window blends naturally with the desktop behind it"
+      ],
+      "passes": false
+    }
+  ]
+}
