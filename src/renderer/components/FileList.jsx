@@ -1,18 +1,34 @@
-// TODO: Implement scrollable file list showing all indexed files
-// - Each row: icon, name, size, path, modified date
-// - Click to open detail panel
-// - Hover to show pin button
-export default function FileList({ files = [], onFileClick }) {
+// F007/F008/F013/F015/F030/F031 — scrollable file list
+import FileRow from './FileRow';
+
+export default function FileList({ files = [], onFileClick, selectedFile, onPin, pinnedFiles = [], tags = {} }) {
   if (files.length === 0) {
-    return <div className="empty-state">No files indexed yet. Loading...</div>;
+    return (
+      <div className="file-list-container">
+        <div className="empty-state">
+          <div className="empty-icon">📂</div>
+          <div>No files found</div>
+          <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.2)' }}>
+            Try a different filter or wait for indexing to complete
+          </div>
+        </div>
+      </div>
+    );
   }
+
   return (
-    <ul className="file-list">
-      {files.map(f => (
-        <li key={f.path || f.id} onClick={() => onFileClick?.(f)}>
-          {f.name}
-        </li>
+    <div className="file-list-container">
+      {files.map((f) => (
+        <FileRow
+          key={f.path}
+          file={f}
+          selected={selectedFile?.path === f.path}
+          onSelect={onFileClick}
+          onPin={onPin}
+          pinned={pinnedFiles.includes(f.path)}
+          tags={tags}
+        />
       ))}
-    </ul>
+    </div>
   );
 }

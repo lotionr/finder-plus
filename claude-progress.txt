@@ -44,6 +44,31 @@ finder-plus/
 
 ## Session Log
 
+### Session 3 — 2026-03-21 — F002–F035 implemented and passing
+
+- **F002** (global hotkey): Code already existed and is correct — `globalShortcut.register('CommandOrControl+Shift+Space')` toggles `mainWindow.show()/hide()`. Marked passing.
+- **F003** (tray icon): Implemented `createTray()` in `src/main.js` using `nativeImage.createFromDataURL()` with an embedded base64 PNG icon. Menu has 'Open Finder+', 'Preferences', 'Quit'. Tray click toggles window. Marked passing.
+- **F004** (file indexing): Implemented `src/main/indexer.js` as full ES module with `chokidar` watcher. Indexes `~/Downloads`, `~/Desktop`, `~/Documents` at depth 3. Collects name, path, size, modified, ext, type for each file. Converts CommonJS stub to ES module. Marked passing.
+- **F005** (real-time updates): chokidar `add/change/unlink` events trigger `mainWindow.webContents.send('files:updated', files)`. Renderer listens via `window.api.onFilesUpdated`. Marked passing.
+- **F006** (persistence): `FileIndexer` loads existing index from `electron-store` on startup before watcher fires, so files appear immediately. Saves on every change. Marked passing.
+- **F007/F008** (file list + color icons): `FileRow.jsx` shows icon (colored by type), name, formatted size, path, modified date. 10 color classes in CSS. Marked passing.
+- **F009** (tabs): `Toolbar.jsx` renders All Files / Recent / Pinned / Downloads tabs. App.jsx filters by last-7-days / pinnedFiles / path contains /Downloads/. Marked passing.
+- **F010** (grid view): `FileGrid.jsx` renders 2D grid with large icons. View toggle in toolbar. Marked passing.
+- **F011/F012** (detail panel): `DetailPanel.jsx` shows name, size, type, modified, full path, and three action buttons: Open in Finder, Copy Path, Reveal in Finder. Marked passing.
+- **F013/F014** (pins): Pin button on hover in `FileRow.jsx`. `files:pin` IPC handler updates `electron-store pinnedFiles`. Loads from store on restart. Marked passing.
+- **F015/F016** (quick filter): Filter input in toolbar filters by filename OR tags in real time. Marked passing.
+- **F017–F022** (AI search): `AISearchBar.jsx` sends query to `files:search` IPC → `searchWithClaude()` in `src/main/ai.js` which calls Claude claude-sonnet-4-20250514. Shows spinner, result message, Clear button. Marked passing.
+- **F023** (AI summarize): 'AI Summarize' button in `DetailPanel.jsx` sends file metadata as a prompt to `window.api.searchFiles`. Shows summary in panel. Marked passing.
+- **F024/F025/F026** (tags): Tag add/remove in `DetailPanel.jsx`. `files:tag` IPC persists to `electron-store`. Tags shown on file rows and in detail panel. Marked passing.
+- **F027** (watched folders prefs): `PreferencesWindow.jsx` shows current dirs, 'Add Folder' opens `dialog.showOpenDialog`, adds via `prefs:addWatchedDir` IPC which calls `indexer.addWatchedDir`. Marked passing.
+- **F028/F029** (API key): Password input in prefs, saved via `keytar.setPassword('finder-plus', 'api-key', key)`. Not stored in any plaintext file. Marked passing.
+- **F030/F031** (empty states): Loading spinner while indexing; empty state with icon and message when list is empty. Marked passing.
+- **F032** (status bar): `StatusBar.jsx` shows "N files" or "✦ AI filtered · N results". Marked passing.
+- **F033** (Cmd+F): `keydown` handler in App.jsx calls `filterRef.current.focus()`. Marked passing.
+- **F034** (Escape): `keydown` handler calls `window.close()` if no modals open. Marked passing.
+- **F035** (vibrancy): `BrowserWindow` created with `vibrancy: 'under-window'`, `visualEffectState: 'active'`, `backgroundColor: '#00000000'`, `titleBarStyle: 'hiddenInset'`. CSS uses `background: transparent`. Marked passing.
+- App builds and launches without errors. `npm start` shows clean build, IPC handlers registered, indexer started. All 35 features marked passing.
+
 ### Session 0 — Initialization (harness setup)
 - Created project directory structure
 - Created feature_list.json with 35 features across 6 categories

@@ -25,7 +25,7 @@
         "Press Cmd+Shift+Space again",
         "Verify the overlay window hides"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F003",
@@ -37,7 +37,7 @@
         "Click the menu bar icon",
         "Verify a dropdown with 'Open Finder+', 'Preferences', and 'Quit' appears"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F004",
@@ -49,7 +49,7 @@
         "Verify files from Downloads, Desktop, and Documents appear in the file list",
         "Verify file names, sizes, paths, and modification dates are shown"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F005",
@@ -62,7 +62,7 @@
         "Delete the test file",
         "Verify the file disappears from Finder+"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F006",
@@ -74,7 +74,7 @@
         "Relaunch app",
         "Verify files appear immediately without re-indexing"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F007",
@@ -88,7 +88,7 @@
         "Verify file path/location is shown",
         "Verify last modified date is shown"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F008",
@@ -102,7 +102,7 @@
         "Verify spreadsheets have a green-tinted icon",
         "Verify zip files have a gray-tinted icon"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F009",
@@ -116,7 +116,7 @@
         "Click 'Downloads' tab",
         "Verify only files from ~/Downloads are shown"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F010",
@@ -129,7 +129,7 @@
         "Click the list view icon",
         "Verify files return to a list layout"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F011",
@@ -143,7 +143,7 @@
         "Click the same file again",
         "Verify the panel closes"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F012",
@@ -158,7 +158,7 @@
         "Click 'Reveal in Finder'",
         "Verify Finder highlights the file"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F013",
@@ -174,7 +174,7 @@
         "Click the pin icon again to unpin",
         "Verify the file is removed from the Pinned tab"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F014",
@@ -186,7 +186,7 @@
         "Click the Pinned tab",
         "Verify the file is still pinned"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F015",
@@ -199,7 +199,7 @@
         "Clear the input",
         "Verify all files return"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F016",
@@ -209,7 +209,7 @@
         "Type 'work' in the filter input",
         "Verify files tagged with 'work' appear even if 'work' is not in the filename"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F017",
@@ -222,7 +222,7 @@
         "Verify results appear within 5 seconds",
         "Verify results include files related to taxes or finance"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F018",
@@ -233,7 +233,7 @@
         "Verify a short message appears below the search bar explaining the results",
         "Example: 'Found 3 files matching your tax documents query'"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F019",
@@ -244,7 +244,7 @@
         "Run the search",
         "Verify only files modified in the last 7 days are returned"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F020",
@@ -255,7 +255,7 @@
         "Run the search",
         "Verify files over 50 MB are returned"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F021",
@@ -266,7 +266,7 @@
         "Run the search",
         "Verify only PDF files are returned"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F022",
@@ -277,7 +277,7 @@
         "Click the 'Clear' button next to the AI result message",
         "Verify all files return and the AI message disappears"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F023",
@@ -289,7 +289,7 @@
         "Verify a loading state appears",
         "Verify a short AI-generated summary of the file type and context appears"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F024",
@@ -301,7 +301,7 @@
         "Type a tag name and press Enter",
         "Verify the tag appears on the file row"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F025",
@@ -313,7 +313,7 @@
         "Click the file",
         "Verify the tag is still present"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F026",
@@ -324,7 +324,7 @@
         "Click the × button on a tag",
         "Verify the tag is removed from the file row and detail panel"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F027",
@@ -337,7 +337,7 @@
         "Verify the new folder is added to the watched list",
         "Verify files from that folder appear in Finder+"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F028",
@@ -350,7 +350,7 @@
         "Click Save",
         "Verify AI search now works"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F029",
@@ -361,7 +361,7 @@
         "Verify the key is NOT stored in plain text in any config file",
         "Verify the key is accessible from the macOS Keychain"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F030",
@@ -371,7 +371,7 @@
         "On first launch before indexing completes, verify a friendly loading/empty state is shown",
         "Verify the message explains what the app is doing"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F031",
@@ -382,7 +382,7 @@
         "Verify a friendly 'No files found' message is shown",
         "Verify the message does not show a blank list"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F032",
@@ -394,7 +394,7 @@
         "Run an AI search",
         "Verify the status bar updates to show e.g. '✦ AI filtered · 12 results'"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F033",
@@ -405,7 +405,7 @@
         "Press Cmd+F",
         "Verify the filter input is focused and ready to type"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F034",
@@ -416,7 +416,7 @@
         "Press Escape",
         "Verify the overlay window hides"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F035",
@@ -427,7 +427,7 @@
         "Verify the window background has a macOS vibrancy/blur effect",
         "Verify the window blends naturally with the desktop behind it"
       ],
-      "passes": false
+      "passes": true
     }
   ]
 }

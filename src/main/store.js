@@ -1,18 +1,19 @@
-// TODO: Implement persistent storage with electron-store
-// - Store file index, pinned files, tags, watched directories, and settings
-
-const Store = require('electron-store');
+import Store from 'electron-store';
+import path from 'node:path';
+import os from 'node:os';
 
 const store = new Store({
   defaults: {
     fileIndex: [],
     pinnedFiles: [],
     tags: {},
-    watchedDirs: [],
-    settings: {
-      apiKey: null,
-    },
+    watchedDirs: [
+      path.join(os.homedir(), 'Downloads'),
+      path.join(os.homedir(), 'Desktop'),
+      path.join(os.homedir(), 'Documents'),
+    ],
+    settings: {},
   },
 });
 
-module.exports = store;
+export default store;
