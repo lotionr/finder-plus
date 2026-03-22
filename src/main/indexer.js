@@ -64,6 +64,8 @@ export class FileIndexer {
     this.watcher = null;
     this.onChange = null;
     this._fileMap = new Map(); // path -> entry
+    this._flushTimer = null;
+    this._dirty = false;
   }
 
   _loadFromStore() {
@@ -73,18 +75,22 @@ export class FileIndexer {
     }
   }
 
-  _saveToStore() {
-    this.store.set('fileIndex', Array.from(this._fileMap.values()));
-  }
-
-  _notify() {
-    const files = this.getFiles();
-    if (this.onChange) this.onChange(files);
+  // Debounced save + notify — batches rapid filesystem events (e.g. initial scan)
+  _scheduleFlush() {
+    this._dirty = true;
+    if (this._flushTimer) return;
+    this._flushTimer = setTimeout(() => {
+      this._flushTimer = null;
+      if (!this._dirty) return;
+      this._dirty = false;
+      this.store.set('fileIndex', Array.from(this._fileMap.values()));
+      if (this.onChange) this.onChange(this.getFiles());
+    }, 500); // batch all changes within 500ms
   }
 
   start(onChange) {
     this.onChange = onChange;
-    // Load persisted index immediately (F006)
+    // Load persisted index immediately so renderer has data on first render (F006)
     this._loadFromStore();
 
     const watchedDirs = this.store.get('watchedDirs', DEFAULT_DIRS);
@@ -100,8 +106,7 @@ export class FileIndexer {
       const entry = buildFileEntry(filePath);
       if (entry) {
         this._fileMap.set(filePath, entry);
-        this._saveToStore();
-        this._notify();
+        this._scheduleFlush();
       }
     });
 
@@ -109,16 +114,14 @@ export class FileIndexer {
       const entry = buildFileEntry(filePath);
       if (entry) {
         this._fileMap.set(filePath, entry);
-        this._saveToStore();
-        this._notify();
+        this._scheduleFlush();
       }
     });
 
     this.watcher.on('unlink', (filePath) => {
       if (this._fileMap.has(filePath)) {
         this._fileMap.delete(filePath);
-        this._saveToStore();
-        this._notify();
+        this._scheduleFlush();
       }
     });
 
@@ -136,6 +139,10 @@ export class FileIndexer {
   }
 
   stop() {
+    if (this._flushTimer) {
+      clearTimeout(this._flushTimer);
+      this._flushTimer = null;
+    }
     if (this.watcher) {
       this.watcher.close();
       this.watcher = null;

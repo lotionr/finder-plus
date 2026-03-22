@@ -71,7 +71,7 @@ export default function PreferencesWindow({ onClose }) {
             placeholder="sk-ant-..."
           />
           <div className="prefs-notice">
-            F029: Your API key is stored securely in the macOS Keychain, not in any config file.
+            Your API key is stored securely in the macOS Keychain, not in any config file.
           </div>
           <button className="prefs-save-btn" onClick={handleSaveApiKey} style={{ marginTop: 10 }}>
             Save API Key
