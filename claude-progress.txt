@@ -1,0 +1,59 @@
+# Finder+ — Claude Progress Log
+
+## Project Overview
+Finder+ is a macOS Electron app that overlays Finder with a smarter file browser 
+and Claude-powered natural language file search. Target user: people who struggle 
+to find files because they don't organize folders neatly.
+
+## Tech Stack
+- **Framework**: Electron (main process) + React (renderer)
+- **Build**: electron-forge with Vite
+- **AI**: Anthropic Claude API (claude-sonnet-4-20250514) for natural language search
+- **Storage**: electron-store for persistent settings/pins/tags
+- **File watching**: chokidar for real-time directory monitoring
+- **Keychain**: keytar for secure API key storage
+
+## Architecture
+```
+finder-plus/
+├── src/
+│   ├── main/           # Electron main process
+│   │   ├── index.js        # App entry, window management, global hotkey
+│   │   ├── indexer.js      # File indexing + chokidar watcher
+│   │   ├── store.js        # electron-store: pins, tags, watched dirs, index
+│   │   ├── ipc.js          # IPC handlers (bridge between main and renderer)
+│   │   └── ai.js           # Claude API calls for NL search
+│   └── renderer/       # React frontend
+│       ├── App.jsx
+│       ├── components/
+│       │   ├── TitleBar.jsx
+│       │   ├── AISearchBar.jsx
+│       │   ├── Toolbar.jsx
+│       │   ├── FileList.jsx
+│       │   ├── FileRow.jsx
+│       │   ├── FileGrid.jsx
+│       │   ├── DetailPanel.jsx
+│       │   └── StatusBar.jsx
+│       └── styles/
+├── feature_list.json   # Single source of truth for all features
+├── claude-progress.txt # This file
+├── init.sh             # Dev server startup + basic smoke test
+├── package.json
+└── forge.config.js
+```
+
+## Session Log
+
+### Session 0 — Initialization (harness setup)
+- Created project directory structure
+- Created feature_list.json with 35 features across 6 categories
+- Created claude-progress.txt (this file)
+- Created init.sh
+- Created INITIALIZER_PROMPT.md and CODING_AGENT_PROMPT.md
+- Created CLAUDE.md (project context for Claude Code)
+- **No features passing yet. Next session should start with F001 (Electron app launches).**
+
+---
+_Each session should append a new entry above this line._
+_Format: ### Session N — [Date] — Features worked on_
+_Always end with: "Next session should work on [feature ID]."_
