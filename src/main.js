@@ -1,5 +1,4 @@
-import { app, BrowserWindow } from 'electron';
-// TODO: F002 — import globalShortcut when implementing hotkey
+import { app, BrowserWindow, globalShortcut } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
 
@@ -44,12 +43,26 @@ function createWindow() {
 app.whenReady().then(() => {
   createWindow();
 
-  // TODO: F002 — register global hotkey Cmd+Shift+Space using globalShortcut
+  // F002 — global hotkey Cmd+Shift+Space to toggle show/hide
+  globalShortcut.register('CommandOrControl+Shift+Space', () => {
+    if (!mainWindow) return;
+    if (mainWindow.isVisible()) {
+      mainWindow.hide();
+    } else {
+      mainWindow.show();
+      mainWindow.focus();
+    }
+  });
+
   // TODO: F003 — create menu bar Tray icon
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
+});
+
+app.on('will-quit', () => {
+  globalShortcut.unregisterAll();
 });
 
 app.on('window-all-closed', () => {

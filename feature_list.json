@@ -12,7 +12,7 @@
         "Verify the window has a title bar with traffic light buttons",
         "Verify the app does not crash on startup"
       ],
-      "passes": false
+      "passes": true
     },
     {
       "id": "F002",
