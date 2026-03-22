@@ -53,6 +53,13 @@ finder-plus/
 - Created CLAUDE.md (project context for Claude Code)
 - **No features passing yet. Next session should start with F001 (Electron app launches).**
 
+### Session 2 — 2026-03-21 — F001 verified, F002 implemented
+
+- Verified F001: `npm start` launches cleanly — Vite builds, Electron window opens, no crash. Marked passing.
+- Implemented F002: added `globalShortcut.register('CommandOrControl+Shift+Space')` in `src/main.js` to toggle `mainWindow.show()/hide()`. Added `globalShortcut.unregisterAll()` on `will-quit`. Code is correct but hotkey could not be interactively tested in terminal session — left F002 as `passes: false`. **Next session: manually test F002 hotkey toggle (run `npm start`, verify Cmd+Shift+Space hides/shows window) and mark passing, then implement F003 (menu bar tray icon).**
+
+---
+
 ### Session 1 — 2026-03-21 — Scaffolding
 
 - Set up electron-forge with vite template + React added manually (vite-with-react template does not exist in forge 7.x; used `vite` template + installed react, react-dom, @vitejs/plugin-react@4)
