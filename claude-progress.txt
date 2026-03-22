@@ -53,6 +53,16 @@ finder-plus/
 - Created CLAUDE.md (project context for Claude Code)
 - **No features passing yet. Next session should start with F001 (Electron app launches).**
 
+### Session 1 — 2026-03-21 — Scaffolding
+
+- Set up electron-forge with vite template + React added manually (vite-with-react template does not exist in forge 7.x; used `vite` template + installed react, react-dom, @vitejs/plugin-react@4)
+- Installed @anthropic-ai/sdk, electron-store, chokidar, keytar, eslint
+- Created stub files: src/main/{indexer,store,ipc,ai}.js and all renderer components
+- Note: actual main process entry is `src/main.js` (flat), not `src/main/index.js`; vite uses `MAIN_WINDOW_VITE_DEV_SERVER_URL` / `MAIN_WINDOW_VITE_NAME` constants (not webpack constants)
+- App opens a window successfully showing "Finder+ loading..." — confirmed via npm start
+- No features passing yet.
+- **Next session should work on F001 (Electron app fully launches with proper UI) and F002 (global hotkey).**
+
 ---
 _Each session should append a new entry above this line._
 _Format: ### Session N — [Date] — Features worked on_
